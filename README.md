@@ -8,7 +8,8 @@ products, displays product details, and calculates the final price
 based on the applicable tax rate.
 
 The project also includes a discount feature for physical products
-using an interface.
+using an interface and utility functions to sort products by price
+or name.
 
 ## Features
 
@@ -22,6 +23,8 @@ using an interface.
 - Validate discount percentages.
 - Use polymorphism to display products and calculate prices with tax.
 - Organize classes and utility functions into separate modules.
+- Sort products by price in ascending order.
+- Sort products alphabetically by name.
 
 ## Technologies Used
 
@@ -33,7 +36,7 @@ using an interface.
 
 ## Project Structure
 
-```text
+```
 inventory-tracker/
 ├── src/
 │   ├── models/
@@ -43,7 +46,8 @@ inventory-tracker/
 │   ├── interfaces/
 │   │   └── DiscountableProduct.ts
 │   ├── utils/
-│   │   └── taxCalculator.ts
+│   │   ├── taxCalculator.ts
+│   │   └── productSorter.ts
 │   └── main.ts
 ├── .gitignore
 ├── package.json
@@ -73,9 +77,14 @@ inventory-tracker/
 - **Method Overriding:** Subclasses override getPriceWithTax() and
   displayDetails() based on their specific requirements.
 
-- **Getters:** Getter methods return formatted weight and file size.
+- **Getters:** Getter methods return formatted weight, file size,
+  and provide controlled access to the product price for sorting.
 
-## Challenge Implemented
+- **Modularity:** Tax calculation and product sorting are organized
+  into separate utility modules for better code reusability and
+  maintainability.
+
+## Challenges Implemented
 
 ### Challenge 1: DiscountableProduct Interface
 
@@ -85,6 +94,17 @@ PhysicalProduct class.
 The applyDiscount() method validates the discount percentage,
 calculates the discount amount, and updates the product price.
 Tax is then calculated based on the discounted price.
+
+### Challenge 2: Product Sorting
+
+Created a separate productSorter.ts utility module with two functions:
+
+- `sortByPrice()` - Sorts products by price in ascending order.
+- `sortByName()` - Sorts products alphabetically by name.
+
+I used the built-in sort() method and localeCompare() to implement
+the sorting functionality. A getter in the Product class provides
+access to the protected price property.
 
 ## Installation and Setup
 
@@ -148,6 +168,11 @@ access modifiers, and work with interfaces.
 I also learned how to organize code into separate modules and use
 polymorphism to handle different product types without repeating
 the same logic.
+
+I also learned how to create reusable sorting functions using the
+built-in sort() and localeCompare() methods. This helped me understand
+how to compare numeric and string values while keeping utility
+functions separate from the main program.
 
 ## Reflection
 
