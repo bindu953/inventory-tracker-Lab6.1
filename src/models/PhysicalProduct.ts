@@ -3,7 +3,7 @@ import { Product } from "./Product.js";
 
 
 // Import the DiscountableProduct interface
-import type {DiscountableProduct} from "../interfaces/DiscountableProduct.js"
+import type { DiscountableProduct } from "../interfaces/DiscountableProduct.js"
 
 // PhysicalProduct subclass inherits from Product
 export class PhysicalProdct extends Product implements DiscountableProduct {

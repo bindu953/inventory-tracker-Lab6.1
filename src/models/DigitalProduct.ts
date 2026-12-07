@@ -2,15 +2,15 @@
 import { Product } from "./Product.js"
 
 // DigitalProduct subclass inherits from Product
-export class DigitalProduct extends Product{
+export class DigitalProduct extends Product {
 
-   private fileSize: number
+    private fileSize: number
 
-     // Constructor to initialize digital product properties
-    constructor(sku: string,name: string,price:number,fileSize: number){
-        
-         // Call the parent class constructor
-        super(sku,name,price)
+    // Constructor to initialize digital product properties
+    constructor(sku: string, name: string, price: number, fileSize: number) {
+
+        // Call the parent class constructor
+        super(sku, name, price)
 
         this.fileSize = fileSize
     }
@@ -19,11 +19,11 @@ export class DigitalProduct extends Product{
     override getPriceWithTax(): number {
 
         return super.getPriceWithTax(0)
-        
+
     }
 
-      // Getter to return formatted file size in megabytes
-    getFormattedFileSize():string{
+    // Getter to return formatted file size in megabytes
+    getFormattedFileSize(): string {
 
         return `${this.fileSize} MB`
     }
