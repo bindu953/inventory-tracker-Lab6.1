@@ -4,6 +4,8 @@ import { DigitalProduct } from "./models/DigitalProduct.js";
 import { PhysicalProdct } from "./models/PhysicalProduct.js";
 // Import the tax calculator utility
 import { calculateTax } from "./utils/taxCalculator.js";
+// Import product sorting utility
+import { sortByPrice, sortByName } from "./utils/productSorter.js";
 // Create physical product objects
 const physicalProduct1 = new PhysicalProdct("SKU67893", "Table", 1200, 10);
 const physicalProduct2 = new PhysicalProdct("SKU67894", "Laptop", 1000, 2.5);
@@ -48,4 +50,16 @@ console.log(physicalProduct1.displayDetails());
 // Calculate the final price including tax after discount
 console.log(`Final Price with Tax: $${calculateTax(physicalProduct1).toFixed(2)}`);
 console.log("----------------------------------------");
+// Challenge 2: Sort products by price
+console.log("\n******** PRODUCTS SORTED BY PRICE ********");
+const sortedByPrice = sortByPrice(inventory);
+sortedByPrice.forEach((product) => {
+    console.log(product.displayDetails());
+});
+// Challenge 2: Sort products by name
+console.log("\n******** PRODUCTS SORTED BY NAME ********");
+const sortedByName = sortByName(inventory);
+sortedByName.forEach((product) => {
+    console.log(product.displayDetails());
+});
 //# sourceMappingURL=main.js.map

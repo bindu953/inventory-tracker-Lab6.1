@@ -13,5 +13,9 @@ export class Product {
     getPriceWithTax(taxRate = 0) {
         return this.price + (this.price * (taxRate / 100));
     }
+    // Getter to access the product price
+    get productPrice() {
+        return this.price;
+    }
 }
 //# sourceMappingURL=Product.js.map

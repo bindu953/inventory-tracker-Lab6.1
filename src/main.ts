@@ -3,10 +3,13 @@ import { Product } from "./models/Product.js"
 
 import { DigitalProduct } from "./models/DigitalProduct.js"
 
-import {PhysicalProdct} from  "./models/PhysicalProduct.js"
+import { PhysicalProdct } from "./models/PhysicalProduct.js"
 
 // Import the tax calculator utility
 import { calculateTax } from "./utils/taxCalculator.js"
+
+// Import product sorting utility
+import { sortByPrice, sortByName } from "./utils/productSorter.js";
 
 // Create physical product objects
 const physicalProduct1 = new PhysicalProdct(
@@ -87,8 +90,29 @@ console.log(
 
 console.log("----------------------------------------");
 
+// Challenge 2: Sort products by price
+console.log("\n******** PRODUCTS SORTED BY PRICE ********");
+
+const sortedByPrice: Product[] = sortByPrice(inventory);
+
+sortedByPrice.forEach((product) => {
+
+    console.log(product.displayDetails());
+});
+
+
+// Challenge 2: Sort products by name
+console.log("\n******** PRODUCTS SORTED BY NAME ********");
+
+const sortedByName: Product[] = sortByName(inventory);
+
+sortedByName.forEach((product) => {
+
+    console.log(product.displayDetails());
+});
 
 
 
-    
+
+
 

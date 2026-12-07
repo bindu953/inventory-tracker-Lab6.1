@@ -15,6 +15,11 @@ Additionally, the DiscountableProduct interface ensures that the
 PhysicalProduct class implements the required applyDiscount() method
 with the correct parameter and return types.
 
+For Challenge 2, I used Product[] as the parameter and return type
+for the sorting functions. This ensures that the sorting functions
+work with product objects and helps prevent incorrect data types
+from being passed to them.
+
 ## 2. How did inheritance reduce code duplication for PhysicalProduct and DigitalProduct?
 
 Inheritance helped me reduce code duplication by defining common
@@ -52,6 +57,12 @@ the discount percentage before updating the product price.
 These access modifiers help prevent unwanted modifications and make
 the application more secure, organized, and maintainable.
 
+For Challenge 2, I added a public productPrice getter in the Product
+class to access the protected price property. This allowed the sorting
+utility to read the product price without directly modifying it.
+This helped me understand how getters provide controlled access
+to class properties while maintaining encapsulation.
+
 ## 4. If you had to add a new type of product (e.g., a SubscriptionProduct),
 how would polymorphism make this extension straightforward?
 
@@ -72,3 +83,9 @@ getPriceWithTax() method based on the actual product object.
 
 Polymorphism makes the application flexible and easier to extend
 without making major changes to the existing code.
+
+The sorting utility functions would also work with the new
+SubscriptionProduct class because they accept an array of Product
+objects. Since the new subclass inherits the common name and price
+properties and the productPrice getter, the existing sorting logic
+can be reused without additional changes.
